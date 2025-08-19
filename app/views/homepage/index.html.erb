@@ -1,4 +1,54 @@
-<div>
-  <h1 class="font-bold text-4xl">Homepage#index</h1>
-  <p>Find me in app/views/homepage/index.html.erb</p>
+<div class="grid grid-cols-2 w-full h-screen bg-white relative">
+  <!-- ครึ่งซ้าย -->
+  <div class="w-full h-full flex flex-col items-center justify-center relative">
+    <!-- paper อยู่มุมบนซ้าย -->
+    <%= image_tag "paper.png", alt: "paper", class: "absolute top-0 left-0 w-30 h-30 object-cover" %>
+    <!-- profile อยู่กลาง column ซ้าย -->
+    <div class="w-120 h-140 flex items-center justify-center overflow-hidden bg-white">
+      <%= image_tag "My-profile.png", alt: "profile_picture", class: "w-full h-full object-cover" %>
+    </div>
+    <!-- ข้อความอยู่ใต้รูป ชิดซ้ายเฉพาะกล่องนี้ -->
+    <div class="flex mt-10 self-start px-20">
+      <!-- เส้นแนวตั้ง -->
+      <div class="w-1 h-25 bg-zinc-700 mr-4"></div>
+      <!-- ข้อความ -->
+      <div class="text-left">
+        <p class="font-bold text-3xl">THANAPHAT</p>
+        <p class="font-bold text-3xl">SATITKUNRUS</p>
+        <p class="font-normal text-lg text-zinc-700">Caffeine Team</p>
+      </div>
+    </div>
+  </div>
+  <!-- ครึ่งขวา -->
+  <div class="w-full h-full relative">
+    <div class="absolute left-0 top-0 h-full w-0.5 bg-zinc-300 shadow-[0_0_20px_3px_rgba(0,0,0,0.5)]"></div>
+    <div class="flex mt-26 self-start px-20">
+      <!-- เส้นแนวตั้ง -->
+      <div class="w-1 h-12 bg-zinc-700 mr-4"></div>
+      <!-- ข้อความ -->
+      <div class="text-left">
+        <p class="font-bold text-4xl">My Academy Quest</p>
+      </div>
+    </div>
+    <% (@tasks || []).each do |task| %>
+      <div class="w-150 h-20 bg-white mt-5 ml-20 rounded-full shadow-lg border <%= task.completed ? 'border-amber-300' : 'border-gray-300' %> flex items-center px-4">
+        <!-- วงกลมเล็ก -->     <!-- ข้อความ -->
+        <p class="font-normal text-xl ml-4 flex-grow"><%= task.title %></p>
+        <!-- ปุ่มปิด -->
+        <%= button_to task_path(task), method: :delete, remote: true, data: { testid: "delete-task-#{task.id}" }, class: "p-0 bg-transparent border-0 hover:bg-gray-200 rounded-full flex items-center" do %>
+          <%= image_tag "close-x.svg", alt: "cancel_btn", class: "w-8 h-8 opacity-40 hover:opacity-100 transition" %>
+        <% end %>
+      </div>
+    <% end %>
+   
+      <%= form_with model: @task, url: root_path, method: :post, local: true do |form| %>
+        <div class="mx-auto bottom-10 w-150 h-20 bg-white rounded-full shadow-lg shadow-amber-500/20 border border-amber-300 flex items-center ">
+          <%= form.text_field :title, placeholder: "Add your Quest here", class: "flex-grow bg-transparent outline-none text-gray-500 placeholder-gray-400 text-xl ml-8" %>
+          <button type="submit" class="w-20 h-20 bg-gradient-to-br from-orange-300 via-amber-300 to-yellow-200 rounded-full flex items-center justify-center" data-testid="add-task-btn">
+            <%= image_tag "send.svg", alt: "check_btn", class: "w-14 h-14 filter invert brightness-0" %>
+          </button>
+        </div>
+      <% end %>
+    
+  </div>
 </div>
